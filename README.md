@@ -23,6 +23,9 @@ Status: phase 2. The page shows the sky right now over any place, and the API an
 - `GET /v1/seasons?year=`: the instants of the equinoxes and solstices.
 - `GET /schemas/<name>.json`: the JSON Schema of every answer.
 
+- [`packages/sky`](packages/sky/): `@origen/sky`, origen's sky as the sites draw it
+  (unquillo.ar's island and pietri.dev's ship): the answers' types and checks, interpolating
+  them, the painted Sun, Moon and planets, and the stars (TypeScript, three.js).
 - Specification: [`docs/spec/ORIGEN_SPEC_v0.1.md`](docs/spec/ORIGEN_SPEC_v0.1.md)
 - Phase reports: [`docs/reports/`](docs/reports/)
 - Rules for AI agents working here: [`CLAUDE.md`](CLAUDE.md)

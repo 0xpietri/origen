@@ -255,6 +255,20 @@ origen being down. What pietri.dev changes on its side (dropping
 `astronomy-engine`, the sky and seasons sections of its spec) is pietri.dev's
 work, in its repository (open point 14.4).
 
+### 5.6 The sites' shared sky drawing (amended 2026-11-30)
+
+marcos split pietri.dev in two on 2026-11-30: the island is unquillo.ar and
+the ship is pietri.dev, and both show the same real sky. So that no site
+copies sky code, everything about *drawing* origen's answers lives here, in
+`packages/sky` (`@origen/sky`): the answers' types and shape checks, the
+interpolation between samples, the painted Sun, Moon and planets and their
+maps, the stars, their look (`look.json`, with its schema), the browser feed
+and the server's reads. It is TypeScript with three.js and React Three Fiber,
+consumed by the sites as a local dependency (`file:../origen/packages/sky`).
+It computes no astronomy, the Python service never imports it, and it stays
+out of the image. Its tests use the recorded answers in
+`packages/sky/fixtures/` and never call origen.
+
 ## 6. `GET /v1/stars`
 
 - Every Hipparcos star (ESA 1997, `hip_main.dat`) with V ≤ 5.0, about 1,600

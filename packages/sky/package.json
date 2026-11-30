@@ -1,0 +1,41 @@
+{
+  "name": "@origen/sky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "origen's sky as every site draws it: origen's answers, their interpolation, the painted bodies and the stars (three.js + React Three Fiber). The site brings three, react and @react-three/fiber (and dedupes them in its bundler).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./three": "./src/three/index.ts",
+    "./node": "./src/node/index.ts",
+    "./look.json": "./src/look.json",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "files": [
+    "src",
+    "assets",
+    "fixtures"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "prettier --check .",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "ajv": "8.20.0",
+    "prettier": "3.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "^8.3.8",
+    "vitest": "5.1.0"
+  }
+}

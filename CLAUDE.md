@@ -13,12 +13,13 @@
 - Instants are UTC (ISO 8601 with `Z`) in and out; local time is only for display.
 
 ## Boundaries
-- No duplicated code between repositories, however small. pietri.dev, micelio.pietri.dev and later apps consume origen; if something about the sky breaks, the fix lives only here.
+- No duplicated code between repositories, however small. unquillo.ar, pietri.dev, micelio.pietri.dev and later apps consume origen; if something about the sky breaks, the fix lives only here.
 - The engine is a stateless calculator: it stores nothing and never logs query strings, bodies or any personal data (spec §9).
 - Users and their data live only in id.pietri.dev. origen has no user tables and never stores user data (spec §12).
 - No third party is called while answering a request: ephemeris, stars, cities and time zones are local files.
 - Never read or write another project's database; talk only over HTTP. Nothing here talks to the agents' office (`0xpietri/agents`) or holds its keys.
-- Weather is not origen's; it stays in pietri.dev.
+- Weather is not origen's; it stays in the sites (unquillo.ar).
+- `packages/sky` (`@origen/sky`, marcos 2026-11-30) is the one place where the sites' sky drawing lives: origen's answers' types and checks, their interpolation, the painted bodies, the stars and their look (`look.json`), shared by unquillo.ar and pietri.dev as a local dependency. It is TypeScript with three.js and React Three Fiber, apart from the Python service: never imported by `src/`, never in the image. It computes no astronomy.
 - Agents open PRs; they never merge. Deploy (phase 3) only when marcos says.
 
 ## Contracts
