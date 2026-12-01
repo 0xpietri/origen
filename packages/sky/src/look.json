@@ -1,0 +1,99 @@
+{
+  "$schema": "./look.schema.json",
+  "version": 1,
+  "note": "How origen's sky is drawn on every site (marcos, 2026-11-30: one sky for unquillo.ar and pietri.dev). The bodies' painted spheres, how far they hang by their real distance, and the stars.",
+  "orbit": {
+    "distance": {
+      "km": [384400, 5000000000],
+      "m": [549.3, 882.9],
+      "exponent": 0.35
+    },
+    "gap": 1.1,
+    "spin_rad_s": 0.06,
+    "ring_m": [1.35, 2.05],
+    "size_scale": {
+      "min": 0.2,
+      "default": 0.8
+    }
+  },
+  "stars": {
+    "max_vmag": 5,
+    "size_px": [2.4, 11],
+    "glow": 1.5,
+    "size_scale": {
+      "min": 0.4,
+      "max": 1.45,
+      "default": 1
+    },
+    "glow_scale": {
+      "min": 0.3,
+      "max": 3,
+      "default": 1
+    },
+    "appear_sun_deg": -3,
+    "full_sun_deg": -11,
+    "twinkle": 0.25
+  },
+  "bodies": [
+    {
+      "id": "sun",
+      "look": "sun",
+      "radius_m": 91.56,
+      "colors": ["#ffe680", "#ffa22e", "#ff7a1f"]
+    },
+    {
+      "id": "moon",
+      "look": "moon",
+      "radius_m": 26.16,
+      "colors": ["#f4f1e6", "#9a9fb4", "#c9c5b6"]
+    },
+    {
+      "id": "mercury",
+      "look": "rocky",
+      "radius_m": 14.71,
+      "colors": ["#d8cfc2", "#6f6a66", "#a59b8f"]
+    },
+    {
+      "id": "venus",
+      "look": "cloudy",
+      "radius_m": 22.89,
+      "colors": ["#fbeec2", "#b89a62", "#f3dc98"]
+    },
+    {
+      "id": "mars",
+      "look": "rocky",
+      "radius_m": 17.0,
+      "colors": ["#f08a5d", "#7a2e1f", "#c4532f"]
+    },
+    {
+      "id": "jupiter",
+      "look": "banded",
+      "radius_m": 78.48,
+      "colors": ["#f2d7a8", "#9c6b45", "#d49a6a"]
+    },
+    {
+      "id": "saturn",
+      "look": "ringed",
+      "radius_m": 71.28,
+      "colors": ["#f1dc9c", "#9a7d48", "#d8bf7a"]
+    },
+    {
+      "id": "uranus",
+      "look": "icy",
+      "radius_m": 47.09,
+      "colors": ["#b9f0ef", "#4f8d9c", "#8fd6dc"]
+    },
+    {
+      "id": "neptune",
+      "look": "icy",
+      "radius_m": 46.43,
+      "colors": ["#8fb2ff", "#2c3f8f", "#5d7fe0"]
+    },
+    {
+      "id": "pluto",
+      "look": "rocky",
+      "radius_m": 10.46,
+      "colors": ["#e6cdb8", "#7d6a62", "#c9a38c"]
+    }
+  ]
+}

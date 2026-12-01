@@ -9,3 +9,5 @@ docs
 **/__pycache__
 .*_cache
 .env
+# The shared sky package for the sites is not part of the service.
+packages

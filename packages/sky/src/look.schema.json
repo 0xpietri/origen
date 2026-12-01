@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://origen.pietri.dev/packages/sky/look.schema.json",
+  "title": "How origen's sky is drawn on every site: the painted bodies and the stars",
+  "type": "object",
+  "required": ["version", "orbit", "stars", "bodies"],
+  "additionalProperties": false,
+  "$defs": {
+    "slider": {
+      "type": "object",
+      "required": ["min", "max", "default"],
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "default": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "note": {
+      "type": "string"
+    },
+    "orbit": {
+      "description": "Where the bodies hang round whatever they are seen from (the island, the ship), at their real direction.",
+      "type": "object",
+      "required": ["distance", "gap", "spin_rad_s", "ring_m", "size_scale"],
+      "additionalProperties": false,
+      "properties": {
+        "distance": {
+          "description": "How far from the viewer each body hangs, from its real distance (origen's distance_km): km^exponent mapped from km[0]..km[1] to m[0]..m[1], clamped. Keeps the real order (the Moon nearest, Pluto farthest) without the real ratios.",
+          "type": "object",
+          "required": ["km", "m", "exponent"],
+          "additionalProperties": false,
+          "properties": {
+            "km": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "m": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 10,
+                "maximum": 3000
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "exponent": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "gap": {
+          "description": "Bodies closer than this many times their radii are nudged apart along the sky.",
+          "type": "number",
+          "minimum": 1
+        },
+        "spin_rad_s": {
+          "description": "How fast the spheres turn on their axis, radians per second (cartoon, not real).",
+          "type": "number",
+          "minimum": 0
+        },
+        "ring_m": {
+          "description": "Saturn's rings, inner and outer radius as multiples of the planet's radius.",
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size_scale": {
+          "description": "The visitor's size slider: each body's radius_m is the biggest it gets; the slider goes from min to 1 of it and starts at default.",
+          "type": "object",
+          "required": ["min", "default"],
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "default": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "stars": {
+      "type": "object",
+      "required": [
+        "max_vmag",
+        "size_px",
+        "glow",
+        "size_scale",
+        "glow_scale",
+        "appear_sun_deg",
+        "full_sun_deg",
+        "twinkle"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_vmag": {
+          "type": "number"
+        },
+        "size_px": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "glow": {
+          "description": "How bright the stars shine before the visitor's slider: 1 is a plain dot, more adds a soft halo and lifts the faint ones (marcos, 2026-11-28).",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "size_scale": {
+          "description": "The visitor's star size slider, a multiple of size_px (marcos, 2026-11-28).",
+          "$ref": "#/$defs/slider"
+        },
+        "glow_scale": {
+          "description": "The visitor's star brightness slider, a multiple of glow (marcos, 2026-11-28).",
+          "$ref": "#/$defs/slider"
+        },
+        "appear_sun_deg": {
+          "type": "number"
+        },
+        "full_sun_deg": {
+          "type": "number"
+        },
+        "twinkle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "bodies": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["id", "look", "radius_m", "colors"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "sun",
+              "moon",
+              "mercury",
+              "venus",
+              "mars",
+              "jupiter",
+              "saturn",
+              "uranus",
+              "neptune",
+              "pluto"
+            ]
+          },
+          "look": {
+            "enum": ["sun", "moon", "rocky", "cloudy", "banded", "ringed", "icy"]
+          },
+          "radius_m": {
+            "description": "Radius of the painted sphere in metres: the square root of the real radius, scaled so Jupiter is 12 m on the first 47 m island and K = 5.17 times that on the drawn town (Jupiter about 7.7 times Pluto). The Sun is capped and the Moon enlarged, both by hand.",
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 160
+          },
+          "colors": {
+            "description": "Lit, shade and accent colours of the painted sphere.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    }
+  }
+}
